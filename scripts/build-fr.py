@@ -140,7 +140,8 @@ for name in sorted(PAGES | {'html/navbar.html', 'html/footer.html'}):
 print(f'Generated {len(PAGES)} French pages and 2 shared fragments.')
 
 # Include both languages in the sitemap without indexing error/redirect/private download pages.
-public_pages = sorted(PAGES - {'404.html', 'new-work.html', 'thank-you.html', 'montreal-wallpapers-download.html'})
+public_pages = sorted(name for name in PAGES - {'404.html', 'new-work.html', 'thank-you.html', 'montreal-wallpapers-download.html'}
+                      if not re.search(r'<meta\s+name=[\"\']robots[\"\'][^>]*noindex', (ROOT/name).read_text(), re.I))
 entries = []
 for name in public_pages:
     path = '' if name == 'index.html' else name
