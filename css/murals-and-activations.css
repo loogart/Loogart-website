@@ -1,0 +1,39 @@
+/* Layout only. Type, buttons, theme, header and footer come from the Loogart site. */
+.activation-page { --activation-border: var(--border-light, #e2e2e2); --activation-surface: var(--surface-light, #fff); --activation-muted: var(--muted-light, #666); }
+[data-theme="dark"] .activation-page { --activation-border: var(--border-dark, #2f3540); --activation-surface: var(--surface-dark, #1d2126); --activation-muted: var(--muted-dark, #a9b0ba); }
+.activation-page [id] { scroll-margin-top: calc(var(--site-header-height, 76px) + 1.25rem); }
+.activation-page p { line-height: 1.5; }
+.activation-kicker { margin: 0 0 .7rem; font-weight: 700; color: var(--activation-muted); }
+.activation-hero { padding-top: clamp(1rem, 3vw, 2.75rem); }
+.activation-hero h1 { margin: 0; font-size: clamp(2.45rem, 5vw, 4.2rem); line-height: 1.08; letter-spacing: -.052em; }
+.activation-intro { font-size: 1.18rem; max-width: 39rem; margin: .95rem 0 1.2rem; }
+.activation-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; }
+.activation-actions .btn, .activation-close .btn { margin: 0; max-width: 100%; min-height: 44px; white-space: normal; }
+.activation-page .btn-pink:not(:hover):not(:focus) { color: #241110; }
+.activation-hero-figure { margin: 1.5rem 0 0; }
+.activation-hero-figure .img-hero { display: block; height: auto; aspect-ratio: 1920 / 766; margin: 0; }
+.activation-hero-figure figcaption { font-size: .9rem; margin-top: .7rem; color: var(--activation-muted); }
+.activation-project-nav { display: flex; align-items: baseline; flex-wrap: wrap; gap: .1rem .65rem; margin: 1.15rem 0 0; padding-block: .5rem; font-weight: 600; }
+.activation-project-nav a { padding: .35rem 0; }
+.activation-page .activation-text-link, .activation-project-nav a { color: inherit; text-decoration: underline; text-underline-offset: .18em; }
+.activation-page .activation-text-link:hover, .activation-project-nav a:hover { color: inherit; text-decoration-thickness: .14em; }
+.activation-story { border-top: 1px solid var(--activation-border); padding-block: clamp(1.55rem, 4vw, 3rem); }
+.activation-story h2, .activation-close h2 { margin: 0 0 .65rem; font-size: clamp(1.95rem, 3.6vw, 2.85rem); line-height: 1.12; letter-spacing: -.035em; }
+.activation-story-copy { min-width: 0; }
+.activation-story-copy p:not(.activation-kicker), .activation-close p { max-width: 40rem; margin-bottom: .85rem; }
+.activation-story-paired { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: clamp(1rem, 5vw, 4.25rem); }
+.activation-story-figure { margin: 0; min-width: 0; }
+.activation-story-figure img { width: 100%; height: auto; display: block; border-radius: .85rem; background: var(--activation-surface); }
+#habs-117 .activation-story-figure { max-width: 27rem; }
+#montreal-cityline .activation-story-copy { grid-column: 1; grid-row: 1; }
+#montreal-cityline .activation-story-figure { grid-column: 2; grid-row: 1; }
+.activation-close { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: clamp(1rem, 4vw, 3rem); align-items: center; background: var(--activation-surface); border: 1px solid var(--activation-border); border-radius: 1rem; padding: clamp(1.1rem, 4vw, 3rem); margin-top: clamp(1rem, 2vw, 1.7rem); }
+.activation-close-actions { justify-self: start; }
+.activation-close-actions > p { margin: .65rem 0 .38rem; font-size: .92rem; color: var(--activation-muted); }
+.activation-portfolio { padding: 1.15rem 0 2rem; }
+@media (max-width: 767px) {
+    .activation-story-paired, .activation-close { grid-template-columns: minmax(0, 1fr); }
+    #montreal-cityline .activation-story-copy, #montreal-cityline .activation-story-figure { grid-column: auto; grid-row: auto; }
+    #habs-117 .activation-story-figure { max-width: min(100%, 25rem); }
+    .activation-hero-figure .img-hero { aspect-ratio: 16 / 9; object-position: 64% 52%; }
+}
