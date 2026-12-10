@@ -37,3 +37,6 @@
     #habs-117 .activation-story-figure { max-width: min(100%, 25rem); }
     .activation-hero-figure .img-hero { aspect-ratio: 16 / 9; object-position: 64% 52%; }
 }
+
+/* Keep the global shop promotion off this project-inquiry page only. */
+.shop-promo { display: none !important; }
