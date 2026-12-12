@@ -8,7 +8,6 @@ function getTimezoneTheme() {
 }
 
 function getInitialTheme() {
-  if (document.body.dataset.defaultTheme) return document.body.dataset.defaultTheme;
   const savedTheme = localStorage.getItem(THEME_STORAGE_KEY);
   if (savedTheme === 'light' || savedTheme === 'dark') {
     return savedTheme;
