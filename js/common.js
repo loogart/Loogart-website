@@ -122,28 +122,6 @@ document.addEventListener('DOMContentLoaded', function () {
         loadHTMLFragment('navbar.html', ['header-placeholder', 'navbar']),
         loadHTMLFragment('footer.html', ['footer-placeholder', 'footer'])
     ]).then(function () {
-        const promo = document.querySelector('.shop-promo');
-        if (promo) {
-            // Keep the floating card out of the mobile header's fixed stacking context.
-            document.body.appendChild(promo);
-            const isHomepage = /^\/(?:fr\/)?(?:index\.html)?$/.test(window.location.pathname);
-            let dismissed = false;
-            try {
-                if (isHomepage) sessionStorage.removeItem('loogart-habs117-dismissed');
-                dismissed = sessionStorage.getItem('loogart-habs117-dismissed') === 'true';
-            } catch (error) { /* The promotion also works without browser storage. */ }
-            // Start hidden in the HTML to prevent a flash before the reveal delay.
-            promo.hidden = true;
-            const revealTimer = dismissed ? null : window.setTimeout(function () {
-                promo.hidden = false;
-            }, 2500);
-            promo.querySelector('[data-dismiss-shop-promo]').addEventListener('click', function () {
-                window.clearTimeout(revealTimer);
-                promo.hidden = true;
-                try { sessionStorage.setItem('loogart-habs117-dismissed', 'true'); }
-                catch (error) { /* Dismiss for this page when storage is unavailable. */ }
-            });
-        }
         const header = document.getElementById('header-placeholder');
         if (header) {
             const measureHeader = () => document.documentElement.style.setProperty('--site-header-height', header.getBoundingClientRect().height + 'px');
